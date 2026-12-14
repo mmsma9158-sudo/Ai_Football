@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>AI FOOTBALL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#0c1d35}
+.logo{font-size:27px;font-weight:900;color:#38e7a0}
+header p{color:#a8bdd2}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#0a1930;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;background:#142b48;color:white;border:0;padding:13px;border-radius:10px}
+nav button.active{background:#12b981;color:#06172a}
+main{padding:16px;max-width:850px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,#123d55,#087e65);margin-bottom:18px}
+.hero h1{font-size:29px}
+.hero p{line-height:1.8}
+.card{background:#10243d;border:1px solid #1c3b5c;padding:18px;border-radius:16px;margin:13px 0}
+.card h3{color:#42e5a2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#10243d;padding:18px;border-radius:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:#42e5a2}
+button.primary{background:#10b981;color:#041a24;border:0;padding:13px 18px;border-radius:10px;font-weight:bold}
+.item{padding:13px;background:#0a1c32;border-radius:10px;margin:9px 0}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;background:#08182c;color:white;border:1px solid #31516d;margin:8px 0 15px}
+label{color:#c5d8e8}
+small,.muted{color:#a8bdd2;line-height:1.7}
+footer{text-align:center;color:#8099ae;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AI FOOTBALL ⚽</div>
+<p>طوّر مهاراتك. اصنع مستقبلك.</p>
+</header>
+
+<nav id="nav">
+<button class="active" data-page="home">الرئيسية</button>
+<button data-page="coach">المدرب الذكي</button>
+<button data-page="training">التدريب</button>
+<button data-page="profile">ملفي</button>
+<button data-page="skills">مهاراتي</button>
+<button data-page="academy">الأكاديمية</button>
+<button data-page="career">مسيرتي</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<h1>مرحباً بك في AI FOOTBALL</h1>
+<p>من هنا تبدأ رحلتك لتطوير مستواك الكروي وتحقيق أهدافك.</p>
+<button class="primary" onclick="go('coach')">ابدأ الآن ←</button>
+</div>
+<div class="grid">
+<div class="stat"><b>7</b>أقسام رئيسية</div>
+<div class="stat"><b>24/7</b>للتعلم والتطوير</div>
+</div>
+<div class="card">
+<h3>ابدأ رحلتك</h3>
+<div class="item" onclick="go('profile')">👤 ملف اللاعب</div>
+<div class="item" onclick="go('training')">🏃 التدريبات</div>
+<div class="item" onclick="go('skills')">📊 مهاراتي</div>
+</div>
+</section>
+
+<section id="coach" class="page">
+<h2>🤖 المدرب الذكي</h2>
+<div class="card">
+<p>اختر المهارة التي تريد تطويرها:</p>
+<select id="goal">
+<option>المراوغة</option>
+<option>التسديد</option>
+<option>التمرير</option>
+<option>السرعة</option>
+<option>التحكم بالكرة</option>
+<option>اللياقة</option>
+</select>
+<button class="primary" onclick="coach()">أنشئ خطة التدريب</button>
+<div id="result" class="item"></div>
+<small>هذه نسخة أولية من المساعد التدريبي وليست متصلة بعد بنموذج ذكاء اصطناعي خارجي.</small>
+</div>
+</section>
+
+<section id="training" class="page">
+<h2>🏃 خطة التدريب</h2>
+<div class="card">
+<h3>جدول أسبوعي مقترح</h3>
+<div class="item">الأحد: التحكم والمراوغة</div>
+<div class="item">الاثنين: التمرير والاستلام</div>
+<div class="item">الثلاثاء: راحة</div>
+<div class="item">الأربعاء: التسديد</div>
+<div class="item">الخميس: السرعة والتوافق</div>
+<div class="item">الجمعة: اللعب الجماعي</div>
+<div class="item">السبت: راحة واستشفاء</div>
+<p class="muted">احرص على الماء والنوم والراحة، ولا تتمرن مع الألم.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 ملف اللاعب</h2>
+<div class="card">
+<label>اسم اللاعب</label>
+<input id="name" placeholder="اكتب اسمك">
+<label>مركز اللعب</label>
+<select id="position">
+<option>جناح أيسر LW</option>
+<option>جناح أيمن RW</option>
+<option>مهاجم ST</option>
+<option>وسط CM</option>
+<option>صانع ألعاب CAM</option>
+<option>مدافع CB</option>
+<option>ظهير RB / LB</option>
+<option>حارس GK</option>
+</select>
+<button class="primary" onclick="saveProfile()">حفظ الملف</button>
+<p id="profileMsg"></p>
+</div>
+</section>
+
+<section id="skills" class="page">
+<h2>📊 مهاراتي</h2>
+<div class="card">
+<p>قيّم مهاراتك من 1 إلى 100.</p>
+<div id="skillInputs"></div>
+<button class="primary" onclick="saveSkills()">حفظ المهارات</button>
+<p id="skillMsg"></p>
+</div>
+</section>
+
+<section id="academy" class="page">
+<h2>🎓 أكاديمية كرة القدم</h2>
+<div class="card"><h3>المراوغة</h3><p>تعلم تغيير الاتجاه والتحكم بالكرة.</p></div>
+<div class="card"><h3>التسديد</h3><p>تعلم الدقة والتوازن والتصويب.</p></div>
+<div class="card"><h3>التمرير</h3><p>تعلم التمرير القصير والطويل.</p></div>
+<div class="card"><h3>التكتيك</h3><p>تعلم المراكز والتحرك والعمل الجماعي.</p></div>
+</section>
+
+<section id="career" class="page">
+<h2>🏆 مسيرتي الكروية</h2>
+<div class="card">
+<label>ما هو هدفك الكروي؟</label>
+<textarea id="careerGoal" rows="4" placeholder="اكتب هدفك هنا"></textarea>
+<button class="primary" onclick="saveCareer()">حفظ هدفي</button>
+<p id="careerMsg"></p>
+</div>
+</section>
+</main>
+
+<footer>AI FOOTBALL © 2026<br>Built for the next generation.</footer>
+
+<script>
+const pages=['home','coach','training','profile','skills','academy','career'];
+
+function go(id){
+if(!pages.includes(id))return;
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===id);
+});
+history.replaceState(null,'','#'+id);
+window.scrollTo(0,0);
+}
+
+document.getElementById('nav').addEventListener('click',e=>{
+const b=e.target.closest('button[data-page]');
+if(b)go(b.dataset.page);
+});
+
+function coach(){
+const g=document.getElementById('goal').value;
+const plans={
+'المراوغة':'تدرب على لمس الكرة بالقدمين وتغيير الاتجاه بين الأقماع.',
+'التسديد':'تدرب على التصويب الدقيق من مسافة قريبة.',
+'التمرير':'تدرب على التمرير والاستلام بالقدمين.',
+'السرعة':'ابدأ بالإحماء وتمارين حركة مناسبة لعمرك.',
+'التحكم بالكرة':'تدرب على لمس الكرة والتحكم بها.',
+'اللياقة':'اجمع بين النشاط المعتدل والراحة المنتظمة.'
+};
+document.getElementById('result').textContent=plans[g];
+}
+
+function saveProfile(){
+localStorage.setItem('af_name',document.getElementById('name').value);
+localStorage.setItem('af_position',document.getElementById('position').value);
+document.getElementById('profileMsg').textContent='تم حفظ الملف ✓';
+}
+document.getElementById('name').value=localStorage.getItem('af_name')||'';
+document.getElementById('position').value=localStorage.getItem('af_position')||'جناح أيسر LW';
+
+const skills=['السرعة','المراوغة','التسديد','التمرير','التحكم بالكرة','اللياقة'];
+const wrap=document.getElementById('skillInputs');
+
+skills.forEach((s,i)=>{
+const v=localStorage.getItem('af_skill_'+i)||50;
+wrap.innerHTML+=`<label>${s}: <span id="v${i}">${v}</span>/100</label><input type="range" min="1" max="100" value="${v}" id="s${i}" oninput="document.getElementById('v${i}').textContent=this.value">`;
+});
+
+function saveSkills(){
+skills.forEach((s,i)=>{
+localStorage.setItem('af_skill_'+i,document.getElementById('s'+i).value);
+});
+document.getElementById('skillMsg').textContent='تم حفظ المهارات ✓';
+}
+
+document.getElementById('careerGoal').value=localStorage.getItem('af_career')||'';
+
+function saveCareer(){
+const v=document.getElementById('careerGoal').value;
+localStorage.setItem('af_career',v);
+document.getElementById('careerMsg').textContent='تم حفظ هدفك ✓';
+}
+
+if(location.hash&&pages.includes(location.hash.slice(1))){
+go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
